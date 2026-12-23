@@ -1,0 +1,42 @@
+name: Sync Merged Submissions
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/**"
+  workflow_dispatch:
+    inputs:
+      sync_all:
+        description: "Re-send all apps/*.json files (existing apps are skipped idempotently)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Re-validate submission files
+        run: node scripts/validate.mjs
+
+      - name: Push merged submissions to App Directory intake API
+        env:
+          DIRECTORY_API_URL: ${{ secrets.DIRECTORY_API_URL }}
+          DIRECTORY_SYNC_SECRET: ${{ secrets.DIRECTORY_SYNC_SECRET }}
+          GITHUB_BEFORE_SHA: ${{ github.event.before }}
+          SYNC_ALL: ${{ github.event_name == 'workflow_dispatch' && inputs.sync_all == true && 'true' || 'false' }}
+        run: node scripts/sync-merged.mjs

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trustedappreviews.com/schemas/app-submission.schema.json",
+  "title": "Trusted App Reviews PR Submission",
+  "description": "Minimal public submission hint for Trusted App Reviews. Live store metadata (icon, screenshots, price, publisher) is fetched server-side on merge.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["category", "useCase"],
+  "anyOf": [
+    { "required": ["appleUrl"] },
+    { "required": ["playUrl"] }
+  ],
+  "properties": {
+    "appleUrl": {
+      "type": "string",
+      "description": "Public Apple App Store URL containing id<numeric-id>.",
+      "maxLength": 2048,
+      "pattern": "^https://(apps|itunes)\\.apple\\.com/.+id[0-9]+.*$"
+    },
+    "playUrl": {
+      "type": "string",
+      "description": "Public Google Play app details URL containing ?id=<package>.",
+      "maxLength": 2048,
+      "pattern": "^https://play\\.google\\.com/store/apps/details\\?.*\\bid=[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)+.*$"
+    },
+    "category": {
+      "type": "string",
+      "description": "Controlled Trusted App Reviews category slug.",
+      "enum": [
+        "productivity",
+        "utilities",
+        "education",
+        "health-fitness",
+        "finance",
+        "photo-video",
+        "travel",
+        "lifestyle",
+        "games"
+      ]
+    },
+    "useCase": {
+      "type": "string",
+      "description": "Concise plain-text summary explaining why someone uses this app.",
+      "minLength": 10,
+      "maxLength": 160
+    },
+    "displayName": {
+      "type": "string",
+      "description": "Optional short app name hint (up to 80 characters).",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "detail": {
+      "type": "string",
+      "description": "Optional plain-text overview (up to 1200 characters).",
+      "minLength": 10,
+      "maxLength": 1200
+    }
+  }
+}

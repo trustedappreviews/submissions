@@ -1,0 +1,6 @@
+{
+  "appleUrl": "https://apps.apple.com/us/app/pocket-index/id123456789",
+  "playUrl": "https://play.google.com/store/apps/details?id=com.example.pocketindex",
+  "category": "productivity",
+  "useCase": "Offline-first reference index with instant full-text search."
+}
